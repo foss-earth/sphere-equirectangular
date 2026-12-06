@@ -25,7 +25,7 @@ assert.ok(realpathSync(ancestor) === realpathSync(build) || realpathSync(ancesto
 const workspace = path.join(output, "workspace");
 assert.equal(existsSync(workspace), false, "Refusing to overwrite an existing consumer workspace.");
 mkdirSync(workspace, { recursive: true });
-const artifacts = [["owner", metadata.name, "0.1.0"], ["images", "@foss-earth/images", "0.1.0"], ["renderer", "@foss-earth/renderer", "0.1.0"], ["ui", "@foss-earth/ui", "0.1.0"], ["babylon", "@babylonjs/core", "8.56.2"], ["typescript", "typescript", "5.9.3"], ["jpeg", "jpeg-js", "0.4.4"]];
+const artifacts = [["owner", metadata.name, "0.1.0"], ["images", "@foss-earth/images", "0.1.0"], ["renderer", "@foss-earth/renderer", "0.1.0"], ["ui", "@g-ai/3d-ui", "0.1.0"], ["babylon", "@babylonjs/core", "8.56.2"], ["typescript", "typescript", "5.9.3"], ["jpeg", "jpeg-js", "0.4.4"]];
 if (owner === "sphere-equirectangular") artifacts.push(["cubemap", "@foss-earth/sphere-cubemap", "0.1.0"]);
 const dependencies = {}, pins = {};
 for (const [argument, name, version] of artifacts) {
@@ -68,7 +68,7 @@ registerHooks({ resolve(specifier, context, next) {
   if (result.url.startsWith("file:")) {
     const resolved = realpathSync(fileURLToPath(result.url));
     if (!resolved.startsWith(workspace)) throw new Error("OUTSIDE_ISOLATED_WORKSPACE: " + resolved);
-    if (process.env.OWNER_PURE === "1" && /[/\\\\]node_modules[/\\\\](?:@babylonjs[/\\\\]core|@foss-earth[/\\\\](?:renderer|ui)|react(?:-dom)?)(?:[/\\\\]|$)/.test(resolved)) throw new Error("PURE_IMPORTED_OPTIONAL_PEER: " + resolved);
+    if (process.env.OWNER_PURE === "1" && /[/\\\\]node_modules[/\\\\](?:@babylonjs[/\\\\]core|@foss-earth[/\\\\]renderer|@g-ai[/\\\\]3d-ui|react(?:-dom)?)(?:[/\\\\]|$)/.test(resolved)) throw new Error("PURE_IMPORTED_OPTIONAL_PEER: " + resolved);
   }
   return result;
 }});
